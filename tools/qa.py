@@ -80,6 +80,16 @@ if node:
 else:
     warns.append("node not found - map tests skipped")
 
+# 5. hop mapper tests (force-catalog 1x + no-loop)
+hop_test = HERE / "tools" / "test-codex-oauth-hop.py"
+r = subprocess.run([sys.executable, str(hop_test)], capture_output=True, text=True)
+tail = ((r.stdout or "").strip().splitlines() or ["?"])[-1]
+if r.returncode:
+    err = (r.stderr or "").strip().splitlines()
+    fails.append(f"hop tests: {tail}" + (f" :: {err[-1]}" if err else ""))
+else:
+    print(f"hop tests: {tail}")
+
 print()
 for w in warns:
     print(f"[WARN] {w}")

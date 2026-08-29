@@ -22,5 +22,7 @@ jobs:
         run: node tools/test-provider-maps.cjs
       - name: Contract B — provider-maps-hop.cjs
         run: node tools/test-provider-maps-hop.cjs
+      - name: Contract C — codex-oauth-hop mapper
+        run: python tools/test-codex-oauth-hop.py
       - name: repo self-check (leaks, refs, compile)
         run: python tools/qa.py
